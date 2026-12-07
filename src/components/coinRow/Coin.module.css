@@ -1,0 +1,58 @@
+.coin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 88px;
+  padding: 18px 16px;
+  background-color: #ffffff;
+}
+
+.coin + .coin {
+  border-top: 1px solid #dce5e4;
+}
+
+.coin:hover,
+.coin:focus-within {
+  background-color: #f5f9f8;
+}
+
+.details {
+  min-width: 0;
+}
+
+.coinName {
+  margin: 0 0 6px;
+  color: #20252b;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.coinPrice {
+  margin: 0;
+  color: #435751;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.currency {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.favoriteButton {
+  flex-shrink: 0;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .coin {
+    gap: 16px;
+    padding-inline: 8px;
+  }
+}
