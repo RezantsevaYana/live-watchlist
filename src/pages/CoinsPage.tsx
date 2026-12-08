@@ -6,7 +6,6 @@ import CoinTable from "../components/CoinTable/CoinTable.tsx";
 import CoinTableSkeleton from '../components/CoinTable/CoinTableSkeleton';
 import Input from "../components/ui/Input.tsx";
 
-
 function CoinsPage() {
     const {data: coins = [], isLoading, error} = useGetCoinsQuery();
 
