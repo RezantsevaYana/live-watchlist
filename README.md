@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# Live Watchlist
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Учебное приложение для отслеживания цен криптовалют. Проект помогает разобраться в React, TypeScript, Redux Toolkit и работе с REST API и WebSocket.
 
-Currently, two official plugins are available:
+## Что умеет
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Показывает цены шести криптовалют в USDT.
+- Получает начальные данные через REST API Binance и обновляет цены через WebSocket.
+- Позволяет добавлять монеты в избранное и удалять их нажатием на звезду.
+- Ищет монеты по символу на страницах общего списка и избранного.
+- Показывает скелетон при загрузке, сообщения об ошибке и пустом результате поиска.
 
-## React Compiler
+Используются React, TypeScript, Redux Toolkit, RTK Query, React Router, CSS Modules и Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Как запустить
 
-## Expanding the Oxlint configuration
+Нужны Node.js версии 24.14.0 или новее в пределах ветки 24.x и npm. Если используете nvm, выполните в папке проекта:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+nvm install
+nvm use
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Установите зависимости и запустите приложение:
+
+```bash
+npm ci
+npm run dev
+```
+
+Откройте адрес из терминала — обычно это http://localhost:5173.
+
+Отдельный бэкенд, API-ключи и файл `.env` не нужны. Для получения цен нужен доступ к публичным REST API и WebSocket Binance.
+
+## Как проверить
+
+1. Откройте «Все монеты» и дождитесь загрузки цен. Цены обновляются без перезагрузки страницы.
+2. Введите `btc` в поиск — останется Bitcoin. Очистите поле — снова появится весь список.
+3. Нажмите на звёзды у нескольких монет и перейдите в «Избранное» — там будут выбранные монеты, а цены продолжат обновляться.
+4. Проверьте поиск в избранном и удаление монеты повторным нажатием на звезду.
+
+Список монет задаётся в `src/api/symbols.ts`. Избранное пока хранится только в памяти и сбрасывается при обновлении страницы. Автоматическое переподключение WebSocket после обрыва пока не реализовано.
+
+## Команды
+
+```bash
+npm run lint     # Проверка кода линтером
+npm run build    # Проверка TypeScript и сборка в dist
+npm run preview  # Локальный просмотр готовой сборки после build
+```
