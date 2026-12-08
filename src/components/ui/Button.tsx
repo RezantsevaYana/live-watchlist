@@ -1,5 +1,5 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import styles from './Button.module.css'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import styles from './Button.module.css';
 
 interface ButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'children'> {
   text?: string

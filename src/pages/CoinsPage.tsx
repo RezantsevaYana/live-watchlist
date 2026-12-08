@@ -1,25 +1,48 @@
 import style from './CoinsPage.module.css';
-import { useGetCoinsQuery } from '../api/binance';
+import {useState} from "react";
+import {Search} from "lucide-react";
+import {useGetCoinsQuery} from '../api/binance';
 import CoinTable from "../components/CoinTable/CoinTable.tsx";
 import CoinTableSkeleton from '../components/CoinTable/CoinTableSkeleton';
+import Input from "../components/ui/Input.tsx";
 
 
 function CoinsPage() {
-  const { data: coins = [], isLoading, error } = useGetCoinsQuery()
+    const {data: coins = [], isLoading, error} = useGetCoinsQuery();
 
-  return (
-    <>
-      <h1>Все монеты</h1>
+    const [search, setSearch] = useState('');
 
-      <div className={style.listContainer}>
-        {isLoading && <CoinTableSkeleton />}
+    const filteredCoins = coins.filter((coin) => {
+        return coin.symbol.toLowerCase().includes(search.trim().toLowerCase())
+    });
 
-        {error && <p role="alert">Не удалось загрузить монеты.</p>}
+    return (
+        <>
+            <h1>Все монеты</h1>
 
-        {!isLoading && !error && <CoinTable coins={coins} />}
-      </div>
-    </>
-  )
+            <Input
+                type="search"
+                icon={<Search/>}
+                placeholder="Найти монету"
+                aria-label="Поиск монет"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+            />
+
+            <div className={style.listContainer}>
+                {isLoading && <CoinTableSkeleton/>}
+
+                {error && <p role="alert">Не удалось загрузить монеты.</p>}
+
+                {!isLoading && !error && (
+                    filteredCoins.length > 0
+                        ? <CoinTable coins={filteredCoins} />
+                        : <p>Монеты не найдены</p>
+                )}
+
+            </div>
+        </>
+    )
 }
 
 export default CoinsPage;
