@@ -1,6 +1,7 @@
 import style from './CoinsPage.module.css';
 import { useGetCoinsQuery } from '../api/binance';
 import CoinTable from "../components/CoinTable/CoinTable.tsx";
+import CoinTableSkeleton from '../components/CoinTable/CoinTableSkeleton';
 
 
 function CoinsPage() {
@@ -11,7 +12,7 @@ function CoinsPage() {
       <h1>Все монеты</h1>
 
       <div className={style.listContainer}>
-        {isLoading && <p role="status">Загружаем монеты…</p>}
+        {isLoading && <CoinTableSkeleton />}
 
         {error && <p role="alert">Не удалось загрузить монеты.</p>}
 

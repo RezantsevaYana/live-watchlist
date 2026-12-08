@@ -6,3 +6,53 @@
   list-style: none;
   border-block: 1px solid #dce5e4;
 }
+
+.skeletonDetails {
+  display: grid;
+  gap: 8px;
+}
+
+.skeletonName,
+.skeletonPrice,
+.skeletonButton {
+  display: block;
+  background-color: #e8eded;
+  border-radius: 4px;
+  animation: skeletonPulse 1.6s ease-in-out infinite;
+}
+
+.skeletonName {
+  width: 90px;
+  height: 18px;
+}
+
+.skeletonPrice {
+  width: 140px;
+  height: 22px;
+}
+
+.skeletonButton {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonName,
+  .skeletonPrice,
+  .skeletonButton {
+    animation: none;
+  }
+}

@@ -1,7 +1,10 @@
 import type { Coin } from "../../types/coin.ts";
 import styles from './Coin.module.css';
 import Button from "../ui/Button.tsx";
-import { Star } from 'lucide-react'
+import { Star } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import { toggleFavorites } from '../../store/favoritesSlice'
+
 
 
 interface CoinRowProps {
@@ -9,8 +12,14 @@ interface CoinRowProps {
 }
 
 function CoinRow({ coin } : CoinRowProps) {
+  const isFavorite = useAppSelector(
+    (state) => state.favorites.symbols.includes(coin.symbol)
+  );
+
+  const dispatch = useAppDispatch();
+
   const onClickButton = () => {
-    console.log('добавлена в избранное');
+    dispatch(toggleFavorites(coin.symbol))
   }
 
   return (
@@ -22,10 +31,15 @@ function CoinRow({ coin } : CoinRowProps) {
         </p>
       </div>
       <Button
-        icon={<Star />}
+        icon={<Star fill={isFavorite ? 'currentColor' : 'none'} />}
         variant="secondary"
         className={styles.favoriteButton}
-        aria-label={`Добавить ${coin.symbol} в избранное`}
+        aria-pressed={isFavorite}
+        aria-label={
+          isFavorite
+            ? `Удалить ${coin.symbol} из избранного`
+            : `Добавить ${coin.symbol} в избранное`
+        }
         onClick={onClickButton}
       />
     </li>
